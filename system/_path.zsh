@@ -6,6 +6,7 @@ export PATH=$PATH:~/anaconda3/bin
 export PATH=$PATH:~/programs
 export PATH=$PATH:~/packages
 export PATH=$PATH:/home/linuxbrew/.linuxbrew/bin
+export PATH="/opt/homebrew/opt/python@3.12/libexec/bin:$PATH"
 
 # --- HomeBrew nonsense
 case "$OSTYPE" in
