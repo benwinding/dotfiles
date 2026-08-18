@@ -30,7 +30,7 @@ alias git-push-set-upstream='git push --set-upstream origin $(git branch --show-
 alias git-push-all='git push --all'
 
 # Delete all squashed branches locally
-alias git-clean-squashed="git checkout master && git pull && gf && git-delete-squashed"
+alias git-clean-squashed="git checkout master && git pull origin master && git-delete-squashed"
 
 # Shortcut for creating a PR on github, depends on other functions in this repo
 alias gppr="git-push-set-upstream && github-branch-open-pr"

@@ -35,7 +35,7 @@ echo "Using Directory: $initial_folder"
 echo "Using extension: $save_as_ext $GREY(change via \$EXT=.jpg)$RESET"
 echo "Using max_width: $width $GREY(change by using \$MAX_WIDTH=500)$RESET"
 
-resized_folder_name="_resized"
+resized_folder_name="thumbs"
 image_exts="jpg|gif|png|jpeg|HEIC"
 # Detect if we're on macOS or Linux
 if [[ "$(uname)" == "Darwin" ]]; then
@@ -76,6 +76,6 @@ while read -r image_full_path; do
     echo "Shrinking: \"$image_full_path\""
     mkdir "$destination_folder" 2>/dev/null
 
-    convert -resize "$width"x"$width"\> "$image_full_path" "$destination_full_path"
+    convert -quality 20 -resize "$width"x"$width"\> "$image_full_path" "$destination_full_path"
 
 done <<< "$all_images"

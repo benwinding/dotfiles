@@ -1,0 +1,12 @@
+#!/bin/sh
+
+A=$1
+B=$2
+
+if git merge-base --is-ancestor "$A" "$B"; then
+  echo "✅ Commit $A is before commit $B"
+elif git merge-base --is-ancestor "$B" "$A"; then
+  echo "❌ Commit $A is after commit $B"
+else
+  echo "⚠️ Commit $A and commit $B are unrelated"
+fi

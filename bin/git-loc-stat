@@ -1,0 +1,5 @@
+#!/usr/bin/env zsh
+
+START_COMMIT=$(git rev-list -1 --before="2024-07-01" HEAD)
+END_COMMIT=$(git rev-list -1 --before="2024-08-16" HEAD)
+git diff --shortstat $START_COMMIT $END_COMMIT -- src/pages/editor/search/brand_tab
