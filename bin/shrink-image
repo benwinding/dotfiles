@@ -1,0 +1,46 @@
+#!/usr/bin/env zsh
+
+input_image_path="$1"
+# Terminal colors
+RED='\033[0;31m'
+GREY='\033[0;90m'
+RESET='\033[0m'
+
+if [ ! -z "$input_image_path" ]; then
+    echo ""
+else
+    printf "${RED} Needs image path!\n"
+    exit 1
+fi
+
+save_as_ext="$EXT"
+
+if [ ! -z "$save_as_ext" ]; then 
+    echo ""
+else
+    save_as_ext=".jpg"
+fi
+
+width=$MAX_WIDTH
+
+if [ ! -z "$width" ]; then 
+    echo ""
+else
+    width="900"
+fi
+
+echo "Using image_path: $input_image_path"
+echo " Using extension: $save_as_ext $GREY(change via \$EXT=.jpg)$RESET"
+echo " Using max_width: $width $GREY(change by using \$MAX_WIDTH=500)$RESET"
+
+image_backup_path="$input_image_path.backup"
+
+mv "$input_image_path" "$image_backup_path"
+
+# Convert the backup to the original path, but shrunked!
+convert -resize "$width"x"$width"\> "$image_backup_path" "$input_image_path"
+
+echo "new shrunk image path: $input_image_path"
+echo "backup image saved at: $image_backup_path"
+
+echo "Done!"
